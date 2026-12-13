@@ -1,0 +1,5 @@
+node_modules/
+catalog.db
+catalog.db-shm
+catalog.db-wal
+catalog.db-journal
