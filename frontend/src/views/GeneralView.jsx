@@ -18,23 +18,24 @@ function getUrgencyBadge(diasRestantes) {
     return {
       label: 'Vencido',
       detail: `Hace ${absDays} ${absDays === 1 ? 'día' : 'días'}`,
-      badgeClass: 'bg-red-100 text-red-800 border-red-200',
-      borderClass: 'border-l-4 border-l-red-500',
+      badgeClass: 'bg-copper text-cornsilk border-copper',
+      borderClass: 'border-l-4 border-l-copper',
     };
   }
   if (diasRestantes === 0) {
     return {
       label: 'Vence hoy',
       detail: 'Entrega programada hoy',
-      badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
-      borderClass: 'border-l-4 border-l-amber-500',
+      badgeClass: 'bg-caramel text-forest border-caramel',
+      borderClass: 'border-l-4 border-l-caramel',
     };
   }
   return {
     label: 'Próximo a vencer',
     detail: diasRestantes === 1 ? 'En 1 día' : `En ${diasRestantes} días`,
-    badgeClass: 'bg-yellow-100 text-yellow-800 border-yellow-300',
-    borderClass: 'border-l-4 border-l-yellow-400',
+    badgeClass:
+      'bg-olive/15 text-olive border-olive/50 dark:bg-olive dark:text-cornsilk dark:border-olive',
+    borderClass: 'border-l-4 border-l-olive',
   };
 }
 
@@ -76,8 +77,10 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
     <section className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Panel General de Alertas</h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cornsilk">
+            Panel General de Alertas
+          </h1>
+          <p className="text-sm text-olive dark:text-caramel/90 mt-1">
             Seguimiento de préstamos activos vencidos o que vencen en los próximos 2 días.
           </p>
         </div>
@@ -86,7 +89,7 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
           type="button"
           onClick={fetchUpcoming}
           disabled={isLoading}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-sm disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-caramel/55 dark:border-olive bg-cornsilk-paper dark:bg-forest-elevated hover:border-copper dark:hover:border-caramel text-xs font-semibold text-forest dark:text-cornsilk shadow-sm disabled:opacity-50 transition-colors"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +97,7 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`}
+            className={`w-4 h-4 text-copper dark:text-caramel ${isLoading ? 'animate-spin' : ''}`}
           >
             <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
             <path d="M21 3v5h-5" />
@@ -106,21 +109,29 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
       {/* Resumen rápido */}
       {!error && !isLoading && loans.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="bg-white rounded-2xl border border-red-200/80 p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-red-600">Vencidos</p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{overdueCount}</p>
+          <div className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl border border-copper/45 p-4 shadow-editorial dark:shadow-editorial-dark">
+            <p className="text-xs font-semibold uppercase tracking-wider text-copper dark:text-caramel">
+              Vencidos
+            </p>
+            <p className="font-serif text-3xl font-bold text-forest dark:text-cornsilk mt-1">
+              {overdueCount}
+            </p>
           </div>
-          <div className="bg-white rounded-2xl border border-amber-200/80 p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-600">
+          <div className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl border border-caramel/70 p-4 shadow-editorial dark:shadow-editorial-dark">
+            <p className="text-xs font-semibold uppercase tracking-wider text-copper dark:text-caramel">
               Vencen hoy
             </p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{dueTodayCount}</p>
+            <p className="font-serif text-3xl font-bold text-forest dark:text-cornsilk mt-1">
+              {dueTodayCount}
+            </p>
           </div>
-          <div className="bg-white rounded-2xl border border-yellow-200/80 p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-yellow-700">
+          <div className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl border border-olive/50 p-4 shadow-editorial dark:shadow-editorial-dark">
+            <p className="text-xs font-semibold uppercase tracking-wider text-olive dark:text-caramel">
               Próximos (1 – 2 días)
             </p>
-            <p className="text-2xl font-bold text-slate-900 mt-1">{upcomingSoonCount}</p>
+            <p className="font-serif text-3xl font-bold text-forest dark:text-cornsilk mt-1">
+              {upcomingSoonCount}
+            </p>
           </div>
         </div>
       )}
@@ -128,7 +139,7 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
       {error && (
         <div
           role="alert"
-          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-red-50 border border-red-200 p-4 text-sm text-red-800"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-copper/15 dark:bg-copper/25 border border-copper dark:border-caramel p-4 text-sm text-forest dark:text-cornsilk"
         >
           <div className="flex items-start gap-3">
             <svg
@@ -137,7 +148,7 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
-              className="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+              className="w-5 h-5 text-copper dark:text-caramel shrink-0 mt-0.5"
             >
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
@@ -148,7 +159,7 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
           <button
             type="button"
             onClick={fetchUpcoming}
-            className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-copper hover:bg-copper-dark text-cornsilk text-xs font-semibold transition-colors"
           >
             Reintentar
           </button>
@@ -160,20 +171,20 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
           {[1, 2, 3, 4].map((item) => (
             <div
               key={item}
-              className="h-32 rounded-2xl bg-white border border-slate-200 p-4 animate-pulse flex gap-4"
+              className="h-32 rounded-2xl bg-cornsilk-paper dark:bg-forest-elevated border border-caramel/40 dark:border-olive/60 p-4 animate-pulse flex gap-4"
             >
-              <div className="w-16 h-24 rounded-lg bg-slate-200 shrink-0" />
+              <div className="w-16 h-24 rounded-lg bg-caramel/25 dark:bg-olive/40 shrink-0" />
               <div className="flex-1 space-y-2.5 py-1">
-                <div className="h-4 bg-slate-200 rounded w-1/3" />
-                <div className="h-5 bg-slate-200 rounded w-3/4" />
-                <div className="h-3 bg-slate-200 rounded w-1/2" />
+                <div className="h-4 bg-caramel/25 dark:bg-olive/40 rounded w-1/3" />
+                <div className="h-5 bg-caramel/25 dark:bg-olive/40 rounded w-3/4" />
+                <div className="h-3 bg-caramel/20 dark:bg-olive/30 rounded w-1/2" />
               </div>
             </div>
           ))}
         </div>
       ) : !error && loans.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center shadow-sm">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-4 border border-emerald-200/70">
+        <div className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl border border-caramel/40 dark:border-olive/60 p-12 text-center shadow-editorial dark:shadow-editorial-dark">
+          <div className="w-14 h-14 rounded-2xl bg-olive/15 dark:bg-olive/40 text-olive dark:text-cornsilk flex items-center justify-center mx-auto mb-4 border border-olive/40 dark:border-olive">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -188,8 +199,10 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
           </div>
-          <h2 className="text-base font-bold text-slate-900">Todo al día</h2>
-          <p className="text-sm text-slate-500 mt-1">
+          <h2 className="font-serif text-xl font-bold text-forest dark:text-cornsilk">
+            Lecturas al día
+          </h2>
+          <p className="text-sm text-olive dark:text-caramel/85 mt-1">
             No hay préstamos vencidos ni por vencer en los próximos 2 días
           </p>
         </div>
@@ -215,13 +228,13 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
                       onSelectLoan(loan);
                     }
                   }}
-                  className={`bg-white rounded-2xl border border-slate-200 ${badge.borderClass} p-4 shadow-sm hover:shadow-md hover:border-slate-300 transition-all cursor-pointer flex items-start gap-4`}
+                  className={`bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl border border-caramel/40 dark:border-olive/60 ${badge.borderClass} p-4 shadow-editorial dark:shadow-editorial-dark hover:border-copper/70 dark:hover:border-caramel/70 transition-all cursor-pointer flex items-start gap-4`}
                 >
                   <BookCover
                     portadaUrl={loan.libro_portada_url}
                     titulo={loan.libro_titulo}
                     compact
-                    className="w-16 h-24 rounded-xl shrink-0 shadow-sm"
+                    className="w-16 h-24 rounded-lg shrink-0"
                   />
 
                   <div className="flex-1 min-w-0 space-y-2">
@@ -233,26 +246,30 @@ export default function GeneralView({ refreshKey, onSelectLoan, onCountChange })
                         <span>·</span>
                         <span>{badge.detail}</span>
                       </span>
-                      <span className="text-xs font-mono text-slate-400">#{loan.id}</span>
+                      <span className="text-xs font-mono text-olive dark:text-caramel/80">
+                        #{loan.id}
+                      </span>
                     </div>
 
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 truncate">
+                      <h3 className="font-serif text-lg font-bold text-forest dark:text-cornsilk truncate">
                         {loan.libro_titulo}
                       </h3>
-                      <p className="text-xs font-mono text-slate-500">{loan.libro_sku}</p>
+                      <p className="text-xs font-mono text-olive dark:text-caramel/85">
+                        {loan.libro_sku}
+                      </p>
                     </div>
 
-                    <div className="pt-1 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <div className="pt-2 border-t border-caramel/25 dark:border-olive/40 flex flex-wrap items-center justify-between gap-2 text-xs text-olive dark:text-cornsilk/85">
                       <div>
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-semibold text-forest dark:text-cornsilk">
                           {loan.nombre_solicitante}
                         </span>
-                        <span className="text-slate-400 mx-1.5">·</span>
+                        <span className="text-caramel mx-1.5">·</span>
                         <span>Tel. {loan.telefono}</span>
                       </div>
-                      <span className="font-medium text-slate-700">
-                        Vence: <strong className="font-semibold">{loan.fecha_devolucion}</strong>
+                      <span className="font-medium text-copper dark:text-caramel">
+                        Vence: <strong className="font-bold">{loan.fecha_devolucion}</strong>
                       </span>
                     </div>
                   </div>

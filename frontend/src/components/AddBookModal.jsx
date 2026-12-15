@@ -23,6 +23,9 @@ const SUGGESTED_SECTIONS = [
   'Derecho',
 ];
 
+const INPUT_CLASS =
+  'w-full rounded-xl border border-olive/45 dark:border-olive bg-cornsilk/75 dark:bg-forest-deep px-3.5 py-2.5 text-sm text-forest dark:text-cornsilk placeholder:text-olive/60 dark:placeholder:text-caramel/50 focus:border-copper dark:focus:border-caramel focus:ring-2 focus:ring-copper/20 dark:focus:ring-caramel/20 focus:outline-none transition-colors';
+
 export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [coverFile, setCoverFile] = useState(null);
@@ -148,23 +151,23 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-forest/70 dark:bg-black/75 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-book-title"
       onClick={() => !isSubmitting && onClose()}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl my-8 overflow-hidden"
+        className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl shadow-2xl border border-caramel/55 dark:border-olive/75 w-full max-w-2xl my-8 overflow-hidden text-forest dark:text-cornsilk"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-caramel/40 dark:border-olive/55 bg-cornsilk dark:bg-forest-deep">
           <div>
-            <h2 id="add-book-title" className="text-lg font-bold text-slate-900">
+            <h2 id="add-book-title" className="font-serif text-xl font-bold text-forest dark:text-cornsilk">
               Agregar nuevo libro
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Registra la ficha bibliográfica completa en el catálogo
+            <p className="text-xs text-olive dark:text-caramel/90 mt-0.5">
+              Incorpora una nueva ficha bibliográfica al catálogo de Bibliotheque
             </p>
           </div>
           <button
@@ -172,7 +175,7 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Cerrar modal"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 disabled:opacity-50 transition-colors"
+            className="p-2 rounded-lg text-olive dark:text-caramel hover:text-copper dark:hover:text-cornsilk hover:bg-caramel/20 dark:hover:bg-forest-elevated disabled:opacity-50 transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -192,7 +195,7 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800"
+              className="flex items-start gap-3 rounded-xl bg-copper/15 dark:bg-copper/25 border border-copper dark:border-caramel px-4 py-3 text-sm text-forest dark:text-cornsilk"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -200,7 +203,7 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+                className="w-5 h-5 text-copper dark:text-caramel shrink-0 mt-0.5"
               >
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
@@ -212,8 +215,8 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="sm:col-span-2">
-              <label htmlFor="book-titulo" className="block text-sm font-semibold text-slate-700 mb-1">
-                Título <span className="text-red-500">*</span>
+              <label htmlFor="book-titulo" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                Título <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-titulo"
@@ -223,13 +226,13 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 value={form.titulo}
                 onChange={handleChange}
                 placeholder="Ej. Cien años de soledad"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label htmlFor="book-autor" className="block text-sm font-semibold text-slate-700 mb-1">
-                Autor <span className="text-red-500">*</span>
+              <label htmlFor="book-autor" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                Autor <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-autor"
@@ -239,13 +242,13 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 value={form.autor}
                 onChange={handleChange}
                 placeholder="Ej. Gabriel García Márquez"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label htmlFor="book-editorial" className="block text-sm font-semibold text-slate-700 mb-1">
-                Editorial <span className="text-red-500">*</span>
+              <label htmlFor="book-editorial" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                Editorial <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-editorial"
@@ -255,13 +258,13 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 value={form.editorial}
                 onChange={handleChange}
                 placeholder="Ej. Editorial Sudamericana"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
-              <label htmlFor="book-sku" className="block text-sm font-semibold text-slate-700 mb-1">
-                SKU <span className="text-red-500">*</span>
+              <label htmlFor="book-sku" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                SKU <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-sku"
@@ -271,13 +274,13 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 value={form.sku}
                 onChange={handleChange}
                 placeholder="Ej. BIB-LIT-001"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={`${INPUT_CLASS} font-mono`}
               />
             </div>
 
             <div>
-              <label htmlFor="book-seccion" className="block text-sm font-semibold text-slate-700 mb-1">
-                Sección <span className="text-red-500">*</span>
+              <label htmlFor="book-seccion" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                Sección <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-seccion"
@@ -288,7 +291,7 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 value={form.seccion}
                 onChange={handleChange}
                 placeholder="Ej. Literatura"
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
               <datalist id="bibliotheque-sections">
                 {SUGGESTED_SECTIONS.map((sec) => (
@@ -300,9 +303,9 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
             <div>
               <label
                 htmlFor="book-fecha-publicacion"
-                className="block text-sm font-semibold text-slate-700 mb-1"
+                className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
               >
-                Fecha de publicación <span className="text-red-500">*</span>
+                Fecha de publicación <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="book-fecha-publicacion"
@@ -311,14 +314,14 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                 required
                 value={form.fecha_publicacion}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="book-paginas" className="block text-sm font-semibold text-slate-700 mb-1">
-                  Páginas <span className="text-red-500">*</span>
+                <label htmlFor="book-paginas" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                  Páginas <span className="text-copper dark:text-caramel">*</span>
                 </label>
                 <input
                   id="book-paginas"
@@ -330,16 +333,16 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                   value={form.numero_paginas}
                   onChange={handleChange}
                   placeholder="471"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                  className={INPUT_CLASS}
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="book-ejemplares"
-                  className="block text-sm font-semibold text-slate-700 mb-1"
+                  className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
                 >
-                  Ejemplares <span className="text-red-500">*</span>
+                  Ejemplares <span className="text-copper dark:text-caramel">*</span>
                 </label>
                 <input
                   id="book-ejemplares"
@@ -351,21 +354,24 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                   value={form.ejemplares_totales}
                   onChange={handleChange}
                   placeholder="1"
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                  className={INPUT_CLASS}
                 />
               </div>
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="book-portada" className="block text-sm font-semibold text-slate-700 mb-1">
-                Imagen de portada <span className="text-slate-400 font-normal">(opcional · JPG, PNG, WEBP)</span>
+              <label htmlFor="book-portada" className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1">
+                Imagen de portada{' '}
+                <span className="text-olive dark:text-caramel/75 font-normal">
+                  (opcional · JPG, PNG, WEBP)
+                </span>
               </label>
               <div className="flex items-center gap-4">
                 {coverPreview && (
                   <img
                     src={coverPreview}
                     alt="Vista previa de portada"
-                    className="w-16 h-22 object-cover rounded-lg border border-slate-200 shadow-sm shrink-0"
+                    className="w-16 h-24 object-cover rounded-lg border border-caramel/60 dark:border-olive shadow-book shrink-0"
                   />
                 )}
                 <div className="flex-1">
@@ -375,26 +381,26 @@ export default function AddBookModal({ isOpen, onClose, onBookCreated }) {
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/*"
                     onChange={handleFileChange}
-                    className="block w-full text-sm text-slate-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer"
+                    className="block w-full text-sm text-olive dark:text-cornsilk/85 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border file:border-caramel/60 dark:file:border-olive file:text-xs file:font-semibold file:bg-caramel/25 dark:file:bg-olive/55 file:text-forest dark:file:text-cornsilk hover:file:bg-caramel/40 dark:hover:file:bg-olive/80 cursor-pointer"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-caramel/35 dark:border-olive/50">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-olive/45 dark:border-olive text-sm font-semibold text-forest dark:text-cornsilk hover:bg-cornsilk dark:hover:bg-forest-deep disabled:opacity-50 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-cornsilk text-sm font-semibold shadow-sm disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
             >
               {isSubmitting ? 'Guardando...' : 'Agregar libro'}
             </button>

@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import { createLoan, getLocalTodayISO } from '../api/client';
 
+const INPUT_CLASS =
+  'w-full rounded-xl border border-olive/45 dark:border-olive bg-cornsilk/75 dark:bg-forest-deep px-3.5 py-2.5 text-sm text-forest dark:text-cornsilk placeholder:text-olive/60 dark:placeholder:text-caramel/50 focus:border-copper dark:focus:border-caramel focus:ring-2 focus:ring-copper/20 dark:focus:ring-caramel/20 focus:outline-none transition-colors';
+
 export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated }) {
   const [form, setForm] = useState({
     matricula: '',
@@ -94,22 +97,25 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-forest/70 dark:bg-black/75 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="separate-book-title"
       onClick={() => !isSubmitting && onClose()}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-lg my-8 overflow-hidden"
+        className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl shadow-2xl border border-caramel/55 dark:border-olive/75 w-full max-w-lg my-8 overflow-hidden text-forest dark:text-cornsilk"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
-          <div>
-            <h2 id="separate-book-title" className="text-lg font-bold text-slate-900">
-              Separar libro
+        <div className="flex items-center justify-between px-6 py-4 border-b border-caramel/40 dark:border-olive/55 bg-cornsilk dark:bg-forest-deep">
+          <div className="min-w-0 pr-2">
+            <h2
+              id="separate-book-title"
+              className="font-serif text-xl font-bold text-forest dark:text-cornsilk"
+            >
+              Separar ejemplar
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5 truncate max-w-sm">
+            <p className="text-xs text-olive dark:text-caramel/90 mt-0.5 truncate">
               {book.titulo} · <span className="font-mono">{book.sku}</span>
             </p>
           </div>
@@ -118,7 +124,7 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
             onClick={onClose}
             disabled={isSubmitting}
             aria-label="Cerrar formulario de separación"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 disabled:opacity-50 transition-colors"
+            className="p-2 rounded-lg text-olive dark:text-caramel hover:text-copper dark:hover:text-cornsilk hover:bg-caramel/20 dark:hover:bg-forest-elevated disabled:opacity-50 transition-colors shrink-0"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -138,7 +144,7 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-3 rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800"
+              className="flex items-start gap-3 rounded-xl bg-copper/15 dark:bg-copper/25 border border-copper dark:border-caramel px-4 py-3 text-sm text-forest dark:text-cornsilk"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -146,7 +152,7 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="w-5 h-5 text-red-600 shrink-0 mt-0.5"
+                className="w-5 h-5 text-copper dark:text-caramel shrink-0 mt-0.5"
               >
                 <circle cx="12" cy="12" r="10" />
                 <line x1="12" y1="8" x2="12" y2="12" />
@@ -157,8 +163,11 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
           )}
 
           <div>
-            <label htmlFor="loan-matricula" className="block text-sm font-semibold text-slate-700 mb-1">
-              Matrícula <span className="text-red-500">*</span>
+            <label
+              htmlFor="loan-matricula"
+              className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
+            >
+              Matrícula <span className="text-copper dark:text-caramel">*</span>
             </label>
             <input
               id="loan-matricula"
@@ -168,13 +177,16 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
               value={form.matricula}
               onChange={handleChange}
               placeholder="Ej. A01234567"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className={`${INPUT_CLASS} font-mono`}
             />
           </div>
 
           <div>
-            <label htmlFor="loan-nombre" className="block text-sm font-semibold text-slate-700 mb-1">
-              Nombre del solicitante <span className="text-red-500">*</span>
+            <label
+              htmlFor="loan-nombre"
+              className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
+            >
+              Nombre del solicitante <span className="text-copper dark:text-caramel">*</span>
             </label>
             <input
               id="loan-nombre"
@@ -184,13 +196,16 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
               value={form.nombre_solicitante}
               onChange={handleChange}
               placeholder="Ej. María Fernanda López"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className={INPUT_CLASS}
             />
           </div>
 
           <div>
-            <label htmlFor="loan-telefono" className="block text-sm font-semibold text-slate-700 mb-1">
-              Teléfono <span className="text-red-500">*</span>
+            <label
+              htmlFor="loan-telefono"
+              className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
+            >
+              Teléfono <span className="text-copper dark:text-caramel">*</span>
             </label>
             <input
               id="loan-telefono"
@@ -200,7 +215,7 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
               value={form.telefono}
               onChange={handleChange}
               placeholder="Ej. 5512345678"
-              className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className={INPUT_CLASS}
             />
           </div>
 
@@ -208,9 +223,9 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
             <div>
               <label
                 htmlFor="loan-fecha-entrega"
-                className="block text-sm font-semibold text-slate-700 mb-1"
+                className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
               >
-                Fecha de entrega <span className="text-red-500">*</span>
+                Fecha de entrega <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="loan-fecha-entrega"
@@ -219,16 +234,16 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
                 required
                 value={form.fecha_entrega}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
 
             <div>
               <label
                 htmlFor="loan-fecha-devolucion"
-                className="block text-sm font-semibold text-slate-700 mb-1"
+                className="block text-sm font-semibold text-forest dark:text-cornsilk mb-1"
               >
-                Fecha de devolución <span className="text-red-500">*</span>
+                Fecha de devolución <span className="text-copper dark:text-caramel">*</span>
               </label>
               <input
                 id="loan-fecha-devolucion"
@@ -238,24 +253,24 @@ export default function SeparateBookModal({ book, isOpen, onClose, onLoanCreated
                 min={form.fecha_entrega || undefined}
                 value={form.fecha_devolucion}
                 onChange={handleChange}
-                className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+                className={INPUT_CLASS}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-caramel/35 dark:border-olive/50">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition-colors"
+              className="px-4 py-2.5 rounded-xl border border-olive/45 dark:border-olive text-sm font-semibold text-forest dark:text-cornsilk hover:bg-cornsilk dark:hover:bg-forest-deep disabled:opacity-50 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !canSeparate}
-              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold tracking-wide shadow-sm disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-2.5 rounded-xl bg-copper hover:bg-copper-dark text-cornsilk text-sm font-bold tracking-wider shadow-sm disabled:bg-forest/10 dark:disabled:bg-cornsilk/10 disabled:text-olive/50 dark:disabled:text-cornsilk/35 disabled:cursor-not-allowed transition-colors"
             >
               {isSubmitting ? 'Procesando...' : 'SEPARAR'}
             </button>
