@@ -9,7 +9,19 @@ import CatalogView from './views/CatalogView';
 import GeneralView from './views/GeneralView';
 import SeparatedView from './views/SeparatedView';
 
+const THEME_STORAGE_KEY = 'bibliotheque-theme';
+
+function readInitialTheme() {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    return stored === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
 export default function App() {
+  const [theme, setTheme] = useState(readInitialTheme);
   const [activeView, setActiveView] = useState('GENERAL');
   const [refreshKey, setRefreshKey] = useState(0);
 
@@ -25,6 +37,25 @@ export default function App() {
 
   // Aviso temporal de confirmación
   const [toastMessage, setToastMessage] = useState('');
+
+  // Sincronización de Modo Claro (Papel) / Modo Oscuro (Biblioteca Nocturna)
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignorar si localStorage está restringido
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
@@ -93,31 +124,33 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="min-h-screen flex flex-col bg-cornsilk text-forest dark:bg-forest dark:text-cornsilk transition-colors duration-200">
       <Header
         activeView={activeView}
         onSelectView={setActiveView}
         onOpenAddBook={() => setIsAddBookOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
         upcomingCount={upcomingCount}
         separatedCount={separatedCount}
       />
 
       {toastMessage && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-md rounded-2xl bg-slate-900 text-white px-4 py-3 shadow-xl border border-slate-700 flex items-center gap-3 text-sm">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
-          <span className="flex-1">{toastMessage}</span>
+        <div className="fixed bottom-5 right-5 z-50 max-w-md rounded-2xl bg-forest dark:bg-cornsilk-paper text-cornsilk dark:text-forest px-4 py-3 shadow-2xl border border-caramel/60 flex items-center gap-3 text-sm">
+          <span className="w-2.5 h-2.5 rounded-full bg-caramel dark:bg-copper shrink-0" />
+          <span className="flex-1 font-medium">{toastMessage}</span>
           <button
             type="button"
             onClick={() => setToastMessage('')}
             aria-label="Cerrar notificación"
-            className="text-slate-400 hover:text-white"
+            className="text-caramel dark:text-olive hover:text-cornsilk dark:hover:text-copper font-bold"
           >
             ✕
           </button>
         </div>
       )}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {activeView === 'GENERAL' && (
           <GeneralView
             refreshKey={refreshKey}
@@ -130,6 +163,7 @@ export default function App() {
           <CatalogView
             refreshKey={refreshKey}
             onSelectBook={setSelectedBook}
+            onOpenSeparate={(book) => setBookToSeparate(book)}
             onOpenAddBook={() => setIsAddBookOpen(true)}
           />
         )}

@@ -51,30 +51,32 @@ export default function BookDetailModal({ book, onClose, onOpenSeparate }) {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-forest/70 dark:bg-black/75 backdrop-blur-sm p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="book-detail-title"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl my-8 overflow-hidden"
+        className="bg-cornsilk-paper dark:bg-forest-elevated rounded-2xl shadow-2xl border border-caramel/55 dark:border-olive/75 w-full max-w-2xl my-8 overflow-hidden text-forest dark:text-cornsilk"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50/70">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-caramel/40 dark:border-olive/55 bg-cornsilk dark:bg-forest-deep">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/60">
-              Ficha Técnica Completa
+            <span className="inline-flex items-center px-3 py-1 rounded-lg text-xs font-semibold bg-caramel/25 dark:bg-olive/55 text-forest dark:text-cornsilk border border-caramel/50 dark:border-olive">
+              Ficha Bibliográfica Completa
             </span>
             {isLoading && (
-              <span className="text-xs text-slate-400">Sincronizando disponibilidad...</span>
+              <span className="text-xs text-olive dark:text-caramel/85">
+                Sincronizando disponibilidad...
+              </span>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Cerrar ficha del libro"
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+            className="p-2 rounded-lg text-olive dark:text-caramel hover:text-copper dark:hover:text-cornsilk hover:bg-caramel/20 dark:hover:bg-forest-elevated transition-colors"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +96,7 @@ export default function BookDetailModal({ book, onClose, onOpenSeparate }) {
           {error && (
             <div
               role="alert"
-              className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800"
+              className="rounded-xl bg-copper/15 dark:bg-copper/25 border border-copper dark:border-caramel px-4 py-3 text-sm text-forest dark:text-cornsilk"
             >
               {error}
             </div>
@@ -106,87 +108,93 @@ export default function BookDetailModal({ book, onClose, onOpenSeparate }) {
               <BookCover
                 portadaUrl={detail.portada_url}
                 titulo={detail.titulo}
-                className="w-full aspect-[2/3] rounded-xl shadow-md"
+                className="w-full aspect-[2/3] rounded-xl"
               />
             </div>
 
             {/* Datos bibliográficos completos */}
             <div className="flex-1 min-w-0 space-y-4">
               <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-caramel/25 dark:bg-olive/55 text-forest dark:text-cornsilk border border-caramel/50 dark:border-olive">
                     {detail.seccion}
                   </span>
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
                       hasStock
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-red-50 text-red-700 border border-red-200'
+                        ? 'bg-olive text-cornsilk border-olive'
+                        : 'bg-copper/15 text-copper border-copper/55 dark:bg-copper/30 dark:text-caramel dark:border-copper'
                     }`}
                   >
-                    {hasStock ? `${disponibles} disponible(s)` : 'Agotado temporalmente'}
+                    {hasStock
+                      ? `${disponibles} de ${totales} disponibles`
+                      : `Agotado · 0 de ${totales} disponibles`}
                   </span>
                 </div>
                 <h2
                   id="book-detail-title"
-                  className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug"
+                  className="font-serif text-2xl sm:text-3xl font-bold text-forest dark:text-cornsilk leading-snug"
                 >
                   {detail.titulo}
                 </h2>
-                <p className="text-sm sm:text-base font-medium text-slate-600 mt-1">
-                  {detail.autor}
+                <p className="text-sm sm:text-base font-medium text-olive dark:text-caramel mt-1">
+                  por <span className="font-semibold">{detail.autor}</span>
                 </p>
               </div>
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100 text-sm">
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-caramel/30 dark:border-olive/45 text-sm">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     SKU
                   </dt>
-                  <dd className="font-mono font-semibold text-slate-900 mt-0.5 break-all">
+                  <dd className="font-mono font-semibold text-forest dark:text-cornsilk mt-0.5 break-all">
                     {detail.sku}
                   </dd>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     Editorial
                   </dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">{detail.editorial}</dd>
+                  <dd className="font-semibold text-forest dark:text-cornsilk mt-0.5">
+                    {detail.editorial}
+                  </dd>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     Fecha de publicación
                   </dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">
+                  <dd className="font-semibold text-forest dark:text-cornsilk mt-0.5">
                     {detail.fecha_publicacion}
                   </dd>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     Número de páginas
                   </dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">
+                  <dd className="font-semibold text-forest dark:text-cornsilk mt-0.5">
                     {detail.numero_paginas} páginas
                   </dd>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     Sección
                   </dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">{detail.seccion}</dd>
+                  <dd className="font-semibold text-forest dark:text-cornsilk mt-0.5">
+                    {detail.seccion}
+                  </dd>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-3 border border-slate-200/60">
-                  <dt className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                <div className="bg-cornsilk/80 dark:bg-forest-deep/85 rounded-xl p-3 border border-caramel/40 dark:border-olive/55">
+                  <dt className="text-xs font-semibold text-olive dark:text-caramel uppercase tracking-wider">
                     Inventario
                   </dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">
+                  <dd className="font-semibold text-forest dark:text-cornsilk mt-0.5">
                     <span>Disponibles: {disponibles}</span>
-                    <span className="text-slate-400 mx-1.5">/</span>
+                    <span className="text-caramel mx-1.5">/</span>
                     <span>Totales: {totales}</span>
                   </dd>
                 </div>
@@ -194,17 +202,17 @@ export default function BookDetailModal({ book, onClose, onOpenSeparate }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
-            <p className="text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-caramel/35 dark:border-olive/50">
+            <p className="text-xs text-olive dark:text-caramel/90">
               {hasStock
-                ? 'Ejemplar disponible para préstamo inmediato.'
+                ? 'Ejemplar disponible en estantería para préstamo inmediato.'
                 : 'No hay ejemplares disponibles para separar en este momento.'}
             </p>
             <div className="flex items-center gap-3 ml-auto">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-olive/45 dark:border-olive text-sm font-semibold text-forest dark:text-cornsilk hover:bg-cornsilk dark:hover:bg-forest-deep transition-colors"
               >
                 Cerrar
               </button>
@@ -212,10 +220,10 @@ export default function BookDetailModal({ book, onClose, onOpenSeparate }) {
                 type="button"
                 disabled={!hasStock}
                 onClick={() => hasStock && onOpenSeparate(detail)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all ${
+                className={`px-6 py-2.5 rounded-xl text-sm font-bold tracking-wider transition-all ${
                   hasStock
-                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
-                    : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    ? 'bg-copper hover:bg-copper-dark text-cornsilk shadow-sm'
+                    : 'bg-forest/10 dark:bg-cornsilk/10 text-olive/55 dark:text-cornsilk/35 border border-forest/10 dark:border-cornsilk/10 cursor-not-allowed'
                 }`}
               >
                 SEPARAR
